@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Ángel - IA Chat</title>
+</head>
+<body>
+  <h1>Habla con Ángel 🤖</h1>
+  <textarea id="mensaje" placeholder="Escribe tu mensaje..."></textarea>
+  <button onclick="enviarMensaje()">Enviar</button>
+  <pre id="respuesta"></pre>
+
+  <script>
+    async function enviarMensaje() {
+      const mensaje = document.getElementById("mensaje").value;
+      const respuesta = await fetch("http://localhost:3000/chat", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ mensaje })
+      });
+      const data = await respuesta.json();
+      document.getElementById("respuesta").innerText = data.respuesta;
+    }
+  </script>
+</body>
+</html>
